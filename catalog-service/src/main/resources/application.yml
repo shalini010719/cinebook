@@ -1,0 +1,16 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: catalog-service
+  config:
+    import: optional:file:../.env[.properties]   # reads DB_USER, DB_PASSWORD from cinebook/.env
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/catalog_db
+    username: ${DB_USER:cinebook}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: validate        # Hibernate only checks the tables; Flyway creates them
+    open-in-view: false

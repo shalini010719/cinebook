@@ -1,0 +1,3 @@
+spring:
+  jpa:
+    show-sql: true    # print every SQL Hibernate runs
